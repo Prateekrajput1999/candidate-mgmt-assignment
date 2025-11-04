@@ -34,37 +34,46 @@ def read_root():
 @app.get("/api/candidates")
 def get_candidates(
     search: Optional[str] = Query(None, description="Search by name, position, or company"),
+    full_text: Optional[bool] = Query(False, description="Enable full-text search across all fields"),
 ):
     """
     Get filtered candidates
-
-    Implement:
-    1. Filter by search term (if provided)
-    2. Return all matching candidates
+    
+    Args:
+        search: Search term to filter candidates
+        full_text: If True, search across all text fields. If False, only search name, position, company.
     """
-
-    # Step 1: Load all candidates
+    
+    # Load all candidates
     candidates = load_candidates()
-
-    # Step 2: Filter by search term (if provided)
-    # TODO: Implement search filtering here
-    # HINT: Check if 'search' exists, then filter candidates where search term
-    # appears in name, position, or company (case-insensitive)
-    #
-    # Example pseudocode:
-    # if search:
-    #     search_lower = search.lower()
-    #     candidates = [c for c in candidates
-    #                   if search_lower in c['name'].lower() or
-    #                      search_lower in c['position'].lower() or
-    #                      search_lower in c['company'].lower()]
+    
     if search:
         search_lower = search.lower()
-        candidates = [c for c in candidates
-                      if search_lower in c['name'].lower() or
-                         search_lower in c['position'].lower() or
-                         search_lower in c['company'].lower()]
-
+        
+        if full_text:
+            # Full-text search: search across ALL text fields
+            def matches_full_text(candidate):
+                # Search in all string fields
+                text_fields = [
+                    candidate.get('name', ''),
+                    candidate.get('position', ''),
+                    candidate.get('company', ''),
+                    candidate.get('job_title', ''),
+                    candidate.get('status', ''),
+                    candidate.get('action_link', ''),
+                    candidate.get('source', ''),
+                ]
+                # Check if search term appears in any field
+                return any(search_lower in str(field).lower() for field in text_fields)
+            
+            candidates = [c for c in candidates if matches_full_text(c)]
+        else:
+            # Standard search: only name, position, company
+            candidates = [c for c in candidates
+                          if search_lower in c['name'].lower() or
+                             search_lower in c['position'].lower() or
+                             search_lower in c['company'].lower()]
+    
     return {
         "candidates": candidates,
         "total": len(candidates)

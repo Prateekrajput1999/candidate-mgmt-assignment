@@ -17,6 +17,7 @@ export const useGetCandidates = ({
   searchValue,
 }: UseGetCandidatesParams): UseGetCandidatesResult => {
   const [searchParams] = useSearchParams();
+  const fullTextSearch = searchParams.get("full_text") === "true";
   const sortValue = searchParams.get("sort") || "";
   const [rawCandidates, setRawCandidates] = useState<Candidate[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -31,6 +32,9 @@ export const useGetCandidates = ({
         const params = new URLSearchParams();
         if (searchValue) {
           params.append("search", searchValue);
+        }
+        if (fullTextSearch) {
+          params.append("full_text", "true"); // Add full_text parameter
         }
 
         const response = await fetch(
@@ -56,7 +60,7 @@ export const useGetCandidates = ({
     };
 
     fetchCandidates();
-  }, [searchValue]);
+  }, [searchValue, fullTextSearch]);
 
   const filteredCandidates = useMemo(() => {
     try {
@@ -130,7 +134,7 @@ export const useGetCandidates = ({
           );
       }
     } catch {
-      return filteredCandidates
+      return filteredCandidates;
     }
   }, [filteredCandidates, sortValue]);
 

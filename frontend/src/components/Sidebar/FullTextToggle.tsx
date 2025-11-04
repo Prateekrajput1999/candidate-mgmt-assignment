@@ -1,8 +1,21 @@
-import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 const FullTextToggle = () => {
-  const [fullTextSearch, setFullTextSearch] = useState(false);
-  
+  const [searchParams, setSearchParams] = useSearchParams();
+  const fullTextSearch = searchParams.get("full_text") === "true";
+
+  const handleToggleChange = (checked: boolean) => {
+    
+    if (checked) {
+      searchParams.set("full_text", "true");
+    } else {
+      searchParams.delete("full_text");
+    }
+    
+    searchParams.set("page", "1");
+    setSearchParams(searchParams, { replace: true });
+  };
+
   return (
     <div className="mt-2">
       <div className="flex items-center gap-2">
@@ -11,7 +24,7 @@ const FullTextToggle = () => {
             type="checkbox"
             id="fullTextSearch"
             checked={fullTextSearch}
-            onChange={(e) => setFullTextSearch(e.target.checked)}
+            onChange={(e) => handleToggleChange(e.target.checked)}
             className="sr-only peer"
           />
           <div className="w-[50px] h-[25px] bg-[#ccd4d1] rounded-full peer peer-checked:bg-[#047957] peer-focus:ring-2 peer-focus:ring-[#047957]/20 transition-colors duration-200 ease-in-out">
@@ -32,7 +45,7 @@ const FullTextToggle = () => {
         </label>
       </div>
       <p className="text-[11.6px] text-[#909090] font-light leading-[12px] mt-1">
-        (Includes resumes and notes)
+        (Includes other details as well)
       </p>
     </div>
   );
