@@ -72,6 +72,6 @@
 
 -I used URL params based state management.
 
--I added Full text search, searches name, position, company, job_title, status, action_link and source.
+-I added Full text search. Searches searches name, position, company, job_title, status, action_link and source.
 
 -I added title and icon as metadata information.
