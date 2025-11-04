@@ -1,0 +1,6 @@
+1) Created UI folder for keeping reusable UI components in IT
+2) Created reusable Collapsible section UI and used it in sidebar
+3) I Put checkbox in each collapsible section, build reusable checkbox UI
+4) Separate the code in app.tsx in smaller sub components
+5) To not keep app.tsx fat, i put the data fetching logic in hook
+6) 
