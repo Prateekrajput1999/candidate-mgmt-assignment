@@ -2,73 +2,73 @@
 
 **TEMPLATE - Complete this form when submitting your work**
 
-**Candidate Name**: [Your Name]
-**Date**: [Date]
-**Time Spent**: [Approximate hours]
+**Candidate Name**: Prateek Rajput
+**Date**: 5/11/2025
+**Time Spent**: 5 hours
 
 ## What I Completed
 
 ### Frontend
-- [ ] Sidebar search input
+- [✅] Sidebar search input
 - [ ] Full Text Search toggle
-- [ ] Sort dropdown
-- [ ] Collapsible filter sections
-- [ ] Reset Filters button
-- [ ] Candidate list display
-- [ ] Candidate card components
-- [ ] Pagination component
-- [ ] Search filtering functionality
-- [ ] Sort functionality
-- [ ] Pagination logic
+- [✅] Sort dropdown
+- [✅] Collapsible filter sections
+- [✅] Reset Filters button
+- [✅] Candidate list display
+- [✅] Candidate card components
+- [✅] Pagination component
+- [✅] Search filtering functionality
+- [✅] Sort functionality
+- [✅] Pagination logic
 
 ### Backend
-- [ ] GET /api/candidates endpoint
-- [ ] Filtering by search term
+- [✅] GET /api/candidates endpoint
+- [✅] Filtering by search term
 - [ ] Sorting logic
 - [ ] Pagination logic
-- [ ] CORS configuration
+- [✅] CORS configuration
 
 ### Styling
-- [ ] Visual accuracy to design
-- [ ] Hover states
-- [ ] Focus states
+- [✅] Visual accuracy to design
+- [✅] Hover states
+- [✅] Focus states
 - [ ] Responsive layout (if attempted)
+
 
 ## What I Would Do With More Time
 
-[List features, improvements, or refactorings you would add if you had more time]
-
-Examples:
-- Add loading states with skeleton loaders
-- Implement more robust error handling
+- I would implement pagination and sorting logic on the backend
+- I would implement tanstack query on frontend, if pagination implemented on server side
+- I would improve error handling
 - Add unit tests for components
-- Improve accessibility (ARIA labels, keyboard navigation)
 - Add animations for better UX
-- Implement URL state management
-- Add more filter categories
-- etc.
+- I would implement responsiveness
+
 
 ## Libraries/Packages Added
 
-[If you added any packages beyond the starter, list them here with explanations]
+- `react-router-dom` - Used for setting and getting URL search params for URL based state management.
 
-Example:
-- `package-name` - Used for [specific purpose]
 
 ## AI Tools Used
 
-[If you used any AI tools (ChatGPT, Copilot, Claude, etc.), note which ones and how]
+- Used Cursor for autocompletion and initial backend server setup errors.
 
-Examples:
-- Used GitHub Copilot for autocompletion
-- Used ChatGPT to debug a TypeScript error
-- Used Claude to understand FastAPI query parameters
-- etc.
 
 ## Challenges & Solutions
 
-[Optional: Describe any challenges you faced and how you solved them]
+- Challenge 1: Instructions are large, so this was my first challenge.
+- Solution  1: Step by step focused on each UI component and kept modularising them while developing. 
+
+- Challenge 2: Filter logic
+- Solution  2: I identified what filter would actually do, brainstormed my approach and implemented in 2/3 iterations.
 
 ## Additional Notes
 
-[Any other notes you'd like to share about your implementation]
+I mainly focused on instruction as per README and implemented all the functionalities. 
+
+I made the folder stucture clean and more readable for a developer as much as i could in my limited time. 
+
+I added @ alias and barrel exports to make import statements look clean.
+
+I used URL params based state management.
